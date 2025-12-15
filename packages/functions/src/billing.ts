@@ -6,7 +6,7 @@ import { Billing } from "@notas/core/billing";
 export const main = Util.handler(async (event) => {
   const { storage, source } = JSON.parse(event.body || "{}");
   const amount = Billing.compute(storage);
-  const description = "Scratch charge";
+  const description = "Notas charge";
 
   const stripe = new Stripe(
     // Load our secret key
