@@ -7,16 +7,20 @@ import { Auth } from "aws-amplify";
 import "./Login.css";
 import LoaderButton from "../components/LoaderButton";
 import { onError } from "../lib/errorLib";
+import { useFormFields } from "../lib/hooksLib";
 
 export default function Login() {
   const { userHasAuthenticated } = useAppContext();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [fields, handleFieldChange] = useFormFields({
+    email: "",
+    password: "",
+  });
+
   const nav = useNavigate();
 
   function validateForm() {
-    return email.length > 0 && password.length > 0;
+    return fields.email.length > 0 && fields.password.length > 0;
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -24,7 +28,7 @@ export default function Login() {
     setIsLoading(true);
 
     try {
-      await Auth.signIn(email, password);
+      await Auth.signIn(fields.email, fields.password);
       userHasAuthenticated(true);
       nav("/");
     } catch (error) {
@@ -43,8 +47,8 @@ export default function Login() {
               autoFocus
               size="lg"
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={fields.email}
+              onChange={handleFieldChange}
             />
           </Form.Group>
           <Form.Group controlId="password">
@@ -52,8 +56,8 @@ export default function Login() {
             <Form.Control
               size="lg"
               type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={fields.password}
+              onChange={handleFieldChange}
             />
           </Form.Group>
           <LoaderButton
