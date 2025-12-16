@@ -26,7 +26,7 @@ export default function NewNote() {
   }
 
   function createNote(note: NoteType) {
-    return API.post("notes", "/notes", {
+    return API.post("notas", "/notes", {
       body: note,
     });
   }

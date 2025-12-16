@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.948.0",
+    "@aws-sdk/client-s3": "^3.952.0",
     "@aws-sdk/lib-dynamodb": "^3.948.0",
     "@notas/core": "*",
     "sst": "*",
