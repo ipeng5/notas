@@ -1,4 +1,7 @@
 const config = {
+  STRIPE_KEY:
+    "pk_test_51Sdu0eLd6ZlZUAxtQRjHf6GqDuCNyXQuiZLS5xmg3P5EgvbfAA1FHPaDA2WyDZjzdXYUIfN1SXHaqUXDUJbsX9WE00L8Yb9slJ",
+
   // Frontend config
   MAX_ATTACHMENT_SIZE: 5000000,
 

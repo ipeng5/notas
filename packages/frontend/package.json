@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@stripe/react-stripe-js": "^5.4.1",
+    "@stripe/stripe-js": "^8.6.0",
     "amazon-cognito-identity-js": "^6.3.16",
     "aws-amplify": "^5.3.29",
     "bootstrap": "^5.3.8",
