@@ -72,7 +72,7 @@ export default function Home() {
 
   function renderNotes() {
     return (
-      <div className="notes">
+      <div>
         <h2 className="pb-3 mt-4 mb-3 border-bottom">Your Notes</h2>
         <ListGroup>{!isLoading && renderNotesList(notes)}</ListGroup>
       </div>
